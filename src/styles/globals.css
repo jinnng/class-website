@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg:           #0f0f1a;
+  --color-surface:      #1a1a2e;
+  --color-surface-2:    #16213e;
+  --color-primary:      #7c3aed;
+  --color-primary-light:#a78bfa;
+  --color-accent:       #38bdf8;
+  --color-text:         #e2e8f0;
+  --color-text-muted:   #94a3b8;
+  --color-border:       #2d2d4e;
+  --radius:             12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Noto Sans TC', sans-serif;
+  min-height: 100vh;
+}
+
+code, pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Skull shake animation */
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg) scale(1.05); }
+  75% { transform: rotate(8deg) scale(1.05); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(124, 58, 237, 0.4); }
+  50% { box-shadow: 0 0 25px rgba(124, 58, 237, 0.8), 0 0 50px rgba(167, 139, 250, 0.3); }
+}
+
+@keyframes typing {
+  0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+.skull-btn:hover {
+  animation: shake 0.3s infinite;
+}
+
+.robot-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.card-glow {
+  animation: glow 3s ease-in-out infinite;
+}
